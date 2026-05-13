@@ -33,8 +33,7 @@ llm_choice = st.sidebar.radio(
 )
 
 if llm_choice == "Groq (needs API key)":
-    apikey = st.secrets["GROQ_API_KEY"]
-    api_key = st.sidebar.text_input("Groq API Key", type="password", value=apikey)
+    api_key = st.secrets["GROQ_API_KEY"]
     model_name = st.sidebar.selectbox(
         "Model",
         [
@@ -89,8 +88,8 @@ question = st.text_input(
 if st.button("Generate & Run SQL 🚀"):
     if not question.strip():
         st.warning("Please enter a question!")
-    elif provider == "openai" and not api_key:
-        st.warning("Please enter your OpenAI API key in the sidebar.")
+    elif provider == "groq" and not api_key:
+        st.warning("Please enter your Groq API key in the sidebar.")
     else:
         with st.spinner("Converting your question to SQL and running it..."):
             # Build LLM then delegate everything to backend
